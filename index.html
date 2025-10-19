@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REI Card Wallet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4CAF50">
+</head>
+<body>
+    <header>
+        <h1>REI Card Wallet</h1>
+        <div id="totalBalanceContainer">
+            Total: <span id="totalBalance">$0.00</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="cardList"></div>
+        <div class="no-cards" id="noCardsMessage">No gift cards yet. Add one to get started!</div>
+    </main>
+
+    <button id="addCardBtn" class="fab">+</button>
+
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle">Add Gift Card</h2>
+            <button id="importFromQR" class="secondary-btn">Import via QR Code</button>
+            <p style="text-align:center; margin:-0.5rem 0 1rem 0;">- OR -</p>
+            <form id="cardForm">
+                <input type="hidden" id="cardId">
+                <label for="cardNumber">Card Number</label>
+                <input type="tel" id="cardNumber" required autocomplete="off" pattern="\d*">
+                <label for="cardPin">PIN</label>
+                <input type="tel" id="cardPin" required autocomplete="off" pattern="\d*">
+                <label for="cardAmount">Amount ($)</label>
+                <input type="number" id="cardAmount" step="0.01" required autocomplete="off">
+                <button type="submit">Save Card</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="barcodeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Scan In-Store</h2>
+            <svg id="barcode"></svg>
+            <p id="barcodeNumber"></p>
+            <div id="pinDisplay">
+                <h3>PIN: <span id="barcodePin"></span></h3>
+            </div>
+            <button id="editFromBarcodeBtn" class="primary-btn">Update Amount</button>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Export Card</h2>
+            <div id="qrcode"></div>
+            <p>Scan this QR code on another device to import this card.</p>
+        </div>
+    </div>
+
+    <div id="qrScannerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Scan QR Code</h2>
+            <div id="reader-container">
+                <div id="reader"></div>
+            </div>
+            <p>Point your camera at a QR code to import a gift card.</p>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="lib/jsbarcode.min.js"></script>
+    <script src="lib/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
